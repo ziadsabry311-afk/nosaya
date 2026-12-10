@@ -19,9 +19,34 @@ const ORDER_STAGES = [
   'Delivered'
 ];
 
+// Connect to MongoDB (cached for serverless + local)
+let isSeeded = false;
+async function connectDB() {
+  if (mongoose.connection.readyState === 1) return;
+  await mongoose.connect(MONGO_URI);
+  console.log('Connected to MongoDB');
+  if (!isSeeded) {
+    const partnerCount = await Partner.countDocuments();
+    if (partnerCount === 0) {
+      await Partner.insertMany(seedPartners);
+      await Order.insertMany(seedOrders);
+      console.log('Database was empty — auto-seeded initial partners and orders.');
+    }
+    isSeeded = true;
+  }
+}
+
 // Middleware
 app.use(cors());
 app.use(express.json());
+app.use('/api', async (req, res, next) => {
+  try {
+    await connectDB();
+    next();
+  } catch (err) {
+    res.status(500).json({ error: 'Database connection failed', details: err.message });
+  }
+});
 
 // Serve Phase 1 & Phase 2 frontend files
 app.use(express.static(path.join(__dirname, '../frontend')));
@@ -283,22 +308,18 @@ app.patch('/api/orders/:id/advance', async (req, res) => {
   }
 });
 
-// Connect to MongoDB and start server
-mongoose
-  .connect(MONGO_URI)
-  .then(async () => {
-    console.log('Connected to MongoDB');
-    const partnerCount = await Partner.countDocuments();
-    if (partnerCount === 0) {
-      await Partner.insertMany(seedPartners);
-      await Order.insertMany(seedOrders);
-      console.log('Database was empty — auto-seeded initial partners and orders.');
-    }
-    app.listen(PORT, () => {
-      console.log(`Server running on http://localhost:${PORT}`);
+// Start local/Render server (Vercel invokes the exported app directly)
+if (!process.env.VERCEL) {
+  connectDB()
+    .then(() => {
+      app.listen(PORT, () => {
+        console.log(`Server running on http://localhost:${PORT}`);
+      });
+    })
+    .catch((err) => {
+      console.error('MongoDB connection error:', err);
+      process.exit(1);
     });
-  })
-  .catch((err) => {
-    console.error('MongoDB connection error:', err);
-    process.exit(1);
-  });
+}
+
+module.exports = app;
