@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>All Partners | نصاية Nassayeh Delivery</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@600;700;800&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a href="index.html" class="brand">
+        <img class="brand-logo-img" src="images/nassayeh_logo_mark.png" alt="شعار نصاية" />
+        <span class="brand-text">نصاية</span>
+      </a>
+
+      <ul class="nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="partners.html" style="color:var(--accent);">All Partners</a></li>
+        <li><a href="orders.html">Orders</a></li>
+        <li><a href="manage.html">Manage</a></li>
+      </ul>
+
+      <div class="nav-actions">
+        <button type="button" class="icon-btn" id="themeToggle" aria-label="Toggle Light and Dark Theme">
+          <span id="themeIcon">🌙</span>
+          <span id="themeLabel">Dark</span>
+        </button>
+        <a href="index.html#restaurants" class="btn-secondary">Cart (<span id="cartCount">0</span>)</a>
+      </div>
+    </div>
+  </header>
+
+  <section class="page-header">
+    <div class="container">
+      <h1>All Restaurants &amp; Stores</h1>
+      <p>Explore every partner saved in MongoDB. Filter by category, search by name or dish, and open any partner for full details and menu.</p>
+    </div>
+  </section>
+
+  <main class="section">
+    <div class="container">
+      <div class="filter-bar">
+        <input type="text" id="listingSearch" class="form-control" style="max-width:340px;" placeholder="Search partners, tags, or dishes..." />
+        <select id="listingCategory" class="form-control" style="max-width:220px;">
+          <option value="all">All Categories</option>
+          <option value="restaurants">Restaurants</option>
+          <option value="groceries">Groceries</option>
+          <option value="pizza">Pizza &amp; Italian</option>
+          <option value="sushi">Sushi &amp; Asian</option>
+          <option value="coffee">Coffee &amp; Bakery</option>
+        </select>
+        <label style="display:inline-flex; align-items:center; gap:8px; font-size:0.9rem; font-weight:600; color:var(--text-secondary); cursor:pointer;">
+          <input type="checkbox" id="freeDeliveryOnly" />
+          Free Delivery Only
+        </label>
+        <span id="resultsCount" style="margin-left:auto; font-size:0.9rem; color:var(--text-muted); font-weight:600;"></span>
+      </div>
+
+      <div class="cards-grid" id="allPartnersGrid"></div>
+    </div>
+  </main>
+
+  <div class="toast" id="toast"></div>
+  <script src="shared.js"></script>
+  <script src="partners.js"></script>
+</body>
+</html>

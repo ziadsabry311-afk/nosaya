@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Manage Partners | نصاية Nassayeh Delivery</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@600;700;800&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a href="index.html" class="brand">
+        <img class="brand-logo-img" src="images/nassayeh_logo_mark.png" alt="شعار نصاية" />
+        <span class="brand-text">نصاية</span>
+      </a>
+
+      <ul class="nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="partners.html">All Partners</a></li>
+        <li><a href="orders.html">Orders</a></li>
+        <li><a href="manage.html" style="color:var(--accent);">Manage</a></li>
+      </ul>
+
+      <div class="nav-actions">
+        <button type="button" class="icon-btn" id="themeToggle" aria-label="Toggle Light and Dark Theme">
+          <span id="themeIcon">🌙</span>
+          <span id="themeLabel">Dark</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <section class="page-header">
+    <div class="container">
+      <h1>Manage Partners</h1>
+      <p>Add new restaurants or stores, edit existing details, or remove partners directly in MongoDB.</p>
+    </div>
+  </section>
+
+  <main class="section">
+    <div class="container two-col-layout">
+      <!-- Add / Edit Form -->
+      <section class="panel-card">
+        <h2 id="formHeading" style="font-size:1.3rem; margin-bottom:16px;">Add New Partner</h2>
+        <form id="partnerForm" class="form-grid">
+          <input type="hidden" id="partnerId" />
+
+          <div class="form-group">
+            <label for="partnerName">Partner Name *</label>
+            <input type="text" id="partnerName" class="form-control" required placeholder="e.g. Nile Burger Co." />
+          </div>
+
+          <div class="form-row-2">
+            <div class="form-group">
+              <label for="partnerCategory">Category *</label>
+              <select id="partnerCategory" class="form-control" required>
+                <option value="restaurants">Restaurants</option>
+                <option value="groceries">Groceries</option>
+                <option value="pizza">Pizza &amp; Italian</option>
+                <option value="sushi">Sushi &amp; Asian</option>
+                <option value="coffee">Coffee &amp; Bakery</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="partnerTag">Tag *</label>
+              <input type="text" id="partnerTag" class="form-control" required placeholder="e.g. Burgers &amp; Fries" />
+            </div>
+          </div>
+
+          <div class="form-row-2">
+            <div class="form-group">
+              <label for="partnerRating">Rating (1 - 5) *</label>
+              <input type="number" id="partnerRating" class="form-control" min="1" max="5" step="0.1" value="4.8" required />
+            </div>
+            <div class="form-group">
+              <label for="partnerFee">Delivery Fee (EGP) *</label>
+              <input type="number" id="partnerFee" class="form-control" min="0" value="15" required />
+            </div>
+          </div>
+
+          <div class="form-row-2">
+            <div class="form-group">
+              <label for="partnerTime">Delivery Time *</label>
+              <input type="text" id="partnerTime" class="form-control" required placeholder="e.g. 20–30 min" value="20–30 min" />
+            </div>
+            <div class="form-group">
+              <label for="partnerImg">Image Path / URL</label>
+              <input type="text" id="partnerImg" class="form-control" placeholder="images/watermarked_img_5563143827673391890.jpg" />
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="partnerAddress">Address *</label>
+            <input type="text" id="partnerAddress" class="form-control" required placeholder="e.g. 14 Fawzy Moaz St, Smouha, Alexandria" />
+          </div>
+
+          <div class="form-group">
+            <label for="partnerDesc">Description *</label>
+            <textarea id="partnerDesc" class="form-control" required placeholder="Describe the store or restaurant..."></textarea>
+          </div>
+
+          <div class="form-row-2" style="padding-top:6px; border-top:1px solid var(--border);">
+            <div class="form-group">
+              <label for="sampleItemName">Signature Dish / Item Name</label>
+              <input type="text" id="sampleItemName" class="form-control" placeholder="e.g. Classic Cheeseburger" />
+            </div>
+            <div class="form-group">
+              <label for="sampleItemPrice">Signature Dish Price (EGP)</label>
+              <input type="number" id="sampleItemPrice" class="form-control" min="0" placeholder="e.g. 220" />
+            </div>
+          </div>
+
+          <div style="display:flex; gap:10px; margin-top:6px;">
+            <button type="submit" class="btn-primary" id="savePartnerBtn">Save Partner</button>
+            <button type="button" class="btn-secondary" id="cancelEditBtn" style="display:none;">Cancel Edit</button>
+          </div>
+        </form>
+      </section>
+
+      <!-- Partners Table -->
+      <section class="panel-card">
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:16px;">
+          <h2 style="font-size:1.3rem;">Existing Partners</h2>
+          <span id="manageCount" style="font-size:0.88rem; color:var(--text-muted); font-weight:600;"></span>
+        </div>
+        <div class="data-table-wrap">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Name</th>
+                <th>Category</th>
+                <th>Fee</th>
+                <th>Rating</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody id="manageTableBody"></tbody>
+          </table>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <div class="toast" id="toast"></div>
+  <script src="shared.js"></script>
+  <script src="manage.js"></script>
+</body>
+</html>
