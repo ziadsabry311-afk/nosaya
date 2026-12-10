@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>نصاية | Nassayeh Delivery — Food, Groceries &amp; Essentials</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@600;700;800&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Header / Navbar -->
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a href="#top" class="brand">
+        <img class="brand-logo-img" src="images/nassayeh_logo_mark.png" alt="شعار نصاية" />
+        <span class="brand-text">نصاية</span>
+      </a>
+
+      <ul class="nav-links" id="navLinks">
+        <li><a href="#restaurants">Restaurants &amp; Stores</a></li>
+        <li><a href="#menu">Popular Items</a></li>
+        <li><a href="#tracking">Track Order</a></li>
+        <li><a href="#how-it-works">How It Works</a></li>
+      </ul>
+
+      <div class="nav-actions">
+        <button type="button" class="location-pill" id="locationBtn">
+          <span>Alexandria, EG</span>
+        </button>
+
+        <button type="button" class="icon-btn" id="themeToggle" aria-label="Toggle Light and Dark Theme">
+          <span id="themeIcon">🌙</span>
+          <span id="themeLabel">Dark</span>
+        </button>
+
+        <button type="button" class="icon-btn" id="openCartBtn" aria-label="Open Cart">
+          <span>Cart</span>
+          <span class="cart-badge" id="cartCount">0</span>
+        </button>
+
+        <a href="#restaurants" class="btn-primary nav-cta-desktop">Order Now</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <main id="top">
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <div class="hero-badge">Express Delivery • Restaurants, Groceries &amp; More</div>
+          <h1>Craving something? Delivered to your door in minutes.</h1>
+          <p class="lead">
+            Order from top local restaurants, fresh supermarkets, artisan bakeries, and specialty stores across Alexandria with live order tracking from kitchen to doorstep.
+          </p>
+
+          <form class="search-bar" id="heroSearchForm">
+            <input type="text" id="searchInput" placeholder="Search restaurants, supermarkets, or dishes..." />
+            <select id="heroCategorySelect" aria-label="Filter category">
+              <option value="all">All Categories</option>
+              <option value="restaurants">Restaurants</option>
+              <option value="groceries">Groceries</option>
+              <option value="pizza">Pizza &amp; Italian</option>
+              <option value="sushi">Sushi &amp; Asian</option>
+              <option value="coffee">Coffee &amp; Bakery</option>
+            </select>
+            <button type="submit" class="btn-primary">Find Stores</button>
+          </form>
+
+          <div class="hero-stats">
+            <div class="stat-item">
+              <strong>25 min</strong>
+              <span>Avg. delivery time</span>
+            </div>
+            <div class="stat-item">
+              <strong>450+</strong>
+              <span>Restaurants &amp; stores</span>
+            </div>
+            <div class="stat-item">
+              <strong>4.9 ★</strong>
+              <span>Customer rating</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero-media">
+          <div class="hero-img-wrap">
+            <img src="images/watermarked_img_590108393723704665.jpg" alt="Fresh burgers, pizza, sushi, and groceries ready for delivery" />
+          </div>
+          <div class="floating-eta">
+            <span class="eta-dot"></span>
+            <div>
+              <strong style="display:block; font-size:0.9rem;">Live Rider Dispatch</strong>
+              <span style="font-size:0.8rem; color:var(--text-muted);">12 riders active near Smouha &amp; Stanley</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Featured Restaurants & Stores -->
+    <section class="section" id="restaurants">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <h2>Featured Restaurants &amp; Stores</h2>
+            <p>Browse verified partners and open any menu to customize your order.</p>
+          </div>
+        </div>
+
+        <div class="category-pills" id="categoryPills">
+          <button type="button" class="pill-btn active" data-cat="all">All Partners</button>
+          <button type="button" class="pill-btn" data-cat="restaurants">Burgers &amp; Grill</button>
+          <button type="button" class="pill-btn" data-cat="groceries">Supermarkets</button>
+          <button type="button" class="pill-btn" data-cat="pizza">Pizza &amp; Italian</button>
+          <button type="button" class="pill-btn" data-cat="sushi">Sushi &amp; Asian</button>
+          <button type="button" class="pill-btn" data-cat="coffee">Coffee &amp; Bakery</button>
+        </div>
+
+        <div class="cards-grid" id="partnersGrid"></div>
+      </div>
+    </section>
+
+    <!-- Popular Menu Items -->
+    <section class="section section-alt" id="menu">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <h2>Popular Dishes &amp; Store Essentials</h2>
+            <p>Quick-add best sellers straight into your delivery cart.</p>
+          </div>
+        </div>
+        <div class="menu-grid" id="popularMenuGrid"></div>
+      </div>
+    </section>
+
+    <!-- Live Order Tracking -->
+    <section class="section" id="tracking">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <h2>Live Order Tracking</h2>
+            <p>Enter an order ID (try <strong>#TG-4829</strong> or place an order in your cart) to track real-time progress.</p>
+          </div>
+        </div>
+
+        <div class="tracking-box">
+          <div class="tracking-controls">
+            <input type="text" id="trackOrderInput" value="#TG-4829" aria-label="Order ID" />
+            <button type="button" class="btn-primary" id="trackOrderBtn">Track Order</button>
+            <button type="button" class="btn-secondary" id="advanceStepBtn">Simulate Next Step</button>
+          </div>
+
+          <div class="tracking-steps" id="trackingSteps"></div>
+
+          <div class="tracking-summary" id="trackingSummary"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- How It Works -->
+    <section class="section section-alt" id="how-it-works">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <h2>How نصاية Works</h2>
+            <p>From craving to doorstep in three simple steps.</p>
+          </div>
+        </div>
+
+        <div class="steps-3">
+          <div class="feature-card">
+            <div class="feature-num">01</div>
+            <h3>Choose a Store or Restaurant</h3>
+            <p>Filter by cuisine, grocery essentials, delivery speed, or top ratings near your neighborhood.</p>
+          </div>
+          <div class="feature-card">
+            <div class="feature-num">02</div>
+            <h3>Build Your Cart</h3>
+            <p>Add dishes or household items, apply promo codes like <strong>TALAB10</strong>, and review transparent fees.</p>
+          </div>
+          <div class="feature-card">
+            <div class="feature-num">03</div>
+            <h3>Track Live to Your Door</h3>
+            <p>Follow your order status in real time from confirmation and kitchen prep to rider arrival.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Bottom CTA -->
+    <section class="section">
+      <div class="container">
+        <div class="cta-banner">
+          <div>
+            <h2>Ready to order dinner or restock your kitchen?</h2>
+            <p>Switch effortlessly between Light and Dark themes, explore partner menus, and test live order tracking right from this page.</p>
+          </div>
+          <a href="#restaurants" class="btn-primary">Browse All Partners</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer>
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-col">
+          <div class="brand" style="margin-bottom:12px;">
+            <img class="brand-logo-img" src="images/nassayeh_logo_mark.png" alt="شعار نصاية" />
+            <span class="brand-text">نصاية</span>
+          </div>
+          <p style="font-size:0.9rem; color:var(--text-secondary); max-width:300px;">
+            Fast food, grocery, and daily essentials delivery across Alexandria, built with pure HTML, CSS, and JavaScript.
+          </p>
+        </div>
+        <div class="footer-col">
+          <h4>Explore</h4>
+          <ul>
+            <li><a href="#restaurants">Restaurants &amp; Stores</a></li>
+            <li><a href="#menu">Popular Menu Items</a></li>
+            <li><a href="#tracking">Order Tracking</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Categories</h4>
+          <ul>
+            <li><a href="#restaurants">Burgers &amp; Grill</a></li>
+            <li><a href="#restaurants">Supermarkets</a></li>
+            <li><a href="#restaurants">Pizza &amp; Sushi</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Support</h4>
+          <ul>
+            <li><a href="#how-it-works">How It Works</a></li>
+            <li><a href="#tracking">Check Order Status</a></li>
+            <li><a href="#top">Back to Top</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© 2026 نصاية (Nassayeh Delivery). Web Programming Phase 1 Landing Page.</span>
+        <span>Light &amp; Dark Theme Ready</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Overlay -->
+  <div class="overlay" id="overlay"></div>
+
+  <!-- Cart Drawer -->
+  <aside class="drawer" id="cartDrawer" aria-label="Shopping Cart">
+    <div class="drawer-head">
+      <h3>Your Cart</h3>
+      <button type="button" class="icon-btn" id="closeCartBtn">Close</button>
+    </div>
+    <div class="drawer-body" id="cartItemsContainer"></div>
+    <div class="drawer-foot">
+      <div class="promo-row">
+        <input type="text" id="promoInput" placeholder="Promo code (try TALAB10)" />
+        <button type="button" class="btn-secondary" id="applyPromoBtn">Apply</button>
+      </div>
+      <div class="summary-line"><span>Subtotal</span><span id="subtotalVal">EGP 0</span></div>
+      <div class="summary-line"><span>Delivery Fee</span><span id="deliveryVal">EGP 20</span></div>
+      <div class="summary-line" id="discountRow" style="display:none; color:var(--success);"><span>Discount (10%)</span><span id="discountVal">-EGP 0</span></div>
+      <div class="summary-line total"><span>Total</span><span id="totalVal">EGP 0</span></div>
+      <button type="button" class="btn-primary" id="placeOrderBtn">Place Order &amp; Track</button>
+    </div>
+  </aside>
+
+  <!-- Store Menu Modal -->
+  <div class="modal" id="menuModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="drawer-head">
+      <div>
+        <h3 id="modalTitle">Store Menu</h3>
+        <span id="modalSubtitle" style="font-size:0.85rem; color:var(--text-muted);"></span>
+      </div>
+      <button type="button" class="icon-btn" id="closeModalBtn">Close</button>
+    </div>
+    <div class="drawer-body" id="modalMenuList"></div>
+  </div>
+
+  <!-- Toast -->
+  <div class="toast" id="toast"></div>
+  <script src="app.js"></script>
+</body>
+</html>
