@@ -1,12 +1,12 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="light">
+<html lang="en" data-theme="dark">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>نصاية | Nassayeh Delivery — Food, Groceries &amp; Essentials</title>
+  <title>نصاية | Nassayeh — Curated Dining &amp; Express Delivery</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@600;700;800&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@600;700;800&family=Cormorant+Garamond:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
@@ -31,8 +31,8 @@
         </button>
 
         <button type="button" class="icon-btn" id="themeToggle" aria-label="Toggle Light and Dark Theme">
-          <span id="themeIcon">🌙</span>
-          <span id="themeLabel">Dark</span>
+          <span id="themeIcon">☀️</span>
+          <span id="themeLabel">Light</span>
         </button>
 
         <button type="button" class="icon-btn" id="openCartBtn" aria-label="Open Cart">
@@ -45,66 +45,75 @@
     </div>
   </header>
 
-  <!-- Hero Section -->
   <main id="top">
-    <section class="hero">
-      <div class="container hero-grid">
-        <div>
-          <div class="hero-badge">Express Delivery • Restaurants, Groceries &amp; More</div>
-          <h1>Craving something? Delivered to your door in minutes.</h1>
-          <p class="lead">
-            Order from top local restaurants, fresh supermarkets, artisan bakeries, and specialty stores across Alexandria with live order tracking from kitchen to doorstep.
-          </p>
+    <!-- Full-Bleed Luxury Hero Section -->
+    <section class="hero-stays">
+      <img
+        class="hero-stays-bg"
+        src="images/watermarked_img_590108393723704665.jpg"
+        alt="Curated culinary experiences and express delivery across Alexandria"
+      />
+      <div class="hero-stays-scrim"></div>
 
-          <form class="search-bar" id="heroSearchForm">
-            <input type="text" id="searchInput" placeholder="Search restaurants, supermarkets, or dishes..." />
-            <select id="heroCategorySelect" aria-label="Filter category">
-              <option value="all">All Categories</option>
-              <option value="restaurants">Restaurants</option>
-              <option value="groceries">Groceries</option>
-              <option value="pizza">Pizza &amp; Italian</option>
-              <option value="sushi">Sushi &amp; Asian</option>
-              <option value="coffee">Coffee &amp; Bakery</option>
-            </select>
-            <button type="submit" class="btn-primary">Find Stores</button>
-          </form>
+      <div class="container hero-stays-content">
+        <div class="hero-eyebrow">Curated Culinary &amp; Essentials • Alexandria</div>
+        <h1>Find Your Perfect Bite — Curated for Taste &amp; Speed.</h1>
+        <p class="lead">
+          Order from Alexandria’s finest local kitchens, artisan bakeries, and specialty markets with real-time concierge tracking from prep to doorstep.
+        </p>
 
-          <div class="hero-stats">
-            <div class="stat-item">
-              <strong>25 min</strong>
-              <span>Avg. delivery time</span>
-            </div>
-            <div class="stat-item">
-              <strong>450+</strong>
-              <span>Restaurants &amp; stores</span>
-            </div>
-            <div class="stat-item">
-              <strong>4.9 ★</strong>
-              <span>Customer rating</span>
-            </div>
+        <form class="search-bar" id="heroSearchForm">
+          <input type="text" id="searchInput" placeholder="Search restaurants, supermarkets, or signature dishes..." />
+          <select id="heroCategorySelect" aria-label="Filter category">
+            <option value="all">All Categories</option>
+            <option value="restaurants">Restaurants</option>
+            <option value="groceries">Groceries</option>
+            <option value="pizza">Pizza &amp; Italian</option>
+            <option value="sushi">Sushi &amp; Asian</option>
+            <option value="coffee">Coffee &amp; Bakery</option>
+          </select>
+          <button type="submit" class="btn-primary">Find Stores</button>
+        </form>
+
+        <div class="hero-stats-minimal">
+          <div class="stat-item">
+            <strong>25 min</strong>
+            <span>Avg. delivery time</span>
           </div>
-        </div>
-
-        <div class="hero-media">
-          <div class="hero-img-wrap">
-            <img src="images/watermarked_img_590108393723704665.jpg" alt="Fresh burgers, pizza, sushi, and groceries ready for delivery" />
+          <div class="stat-item">
+            <strong>450+</strong>
+            <span>Curated partners</span>
           </div>
-          <div class="floating-eta">
-            <span class="eta-dot"></span>
-            <div>
-              <strong style="display:block; font-size:0.9rem;">Live Rider Dispatch</strong>
-              <span style="font-size:0.8rem; color:var(--text-muted);">12 riders active near Smouha &amp; Stanley</span>
-            </div>
+          <div class="stat-item">
+            <strong>4.9 ★</strong>
+            <span>Guest rating</span>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- Featured Restaurants & Stores -->
-    <section class="section" id="restaurants">
+    <!-- Editorial Intro Split (Figma Section 2) -->
+    <section class="section">
+      <div class="container intro-split">
+        <div class="intro-left">
+          <span class="editorial-kicker">The Nassayeh Standard</span>
+          <h2 class="editorial-title">Every neighborhood favorite, delivered with white-glove precision.</h2>
+        </div>
+        <div class="intro-right">
+          <p>
+            Whether you are hosting an evening in Stanley, restocking fresh groceries in Smouha, or ordering late-night comfort food in Roushdy, our platform connects you directly with verified partners saved live in MongoDB.
+          </p>
+          <a href="partners.html" class="btn-secondary">Explore All Partners →</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Featured Partners (Figma Card Showcase) -->
+    <section class="section section-alt" id="restaurants">
       <div class="container">
         <div class="section-head">
           <div>
+            <span class="editorial-kicker">Curated Selection</span>
             <h2>Featured Restaurants &amp; Stores</h2>
             <p>Browse verified partners loaded live from MongoDB and open any menu or details page.</p>
           </div>
@@ -124,11 +133,104 @@
       </div>
     </section>
 
-    <!-- Popular Menu Items -->
-    <section class="section section-alt" id="menu">
+    <!-- Service Amenities Grid (Figma 4x2 Icon Grid) -->
+    <section class="section">
       <div class="container">
         <div class="section-head">
           <div>
+            <span class="editorial-kicker">Why Choose Us</span>
+            <h2>Designed Around Effortless Delivery</h2>
+            <p>Every detail tuned for speed, freshness, and complete transparency.</p>
+          </div>
+        </div>
+
+        <div class="amenities-grid">
+          <article class="amenity-tile">
+            <div class="amenity-icon">⚡</div>
+            <h3>25-Min Express</h3>
+            <p>Dedicated riders stationed across Smouha, Stanley, Gleem, and Roushdy.</p>
+          </article>
+          <article class="amenity-tile">
+            <div class="amenity-icon">📍</div>
+            <h3>Live Order Tracking</h3>
+            <p>Follow every milestone in real time from kitchen confirmation to arrival.</p>
+          </article>
+          <article class="amenity-tile">
+            <div class="amenity-icon">🛡️</div>
+            <h3>Verified Partners</h3>
+            <p>Handpicked kitchens and markets audited for quality and packaging.</p>
+          </article>
+          <article class="amenity-tile">
+            <div class="amenity-icon">🏷️</div>
+            <h3>Promo Rewards</h3>
+            <p>Apply codes like TALAB10 directly in your cart for instant savings.</p>
+          </article>
+          <article class="amenity-tile">
+            <div class="amenity-icon">🥐</div>
+            <h3>Artisan Freshness</h3>
+            <p>Thermal-sealed bags keep hot meals crisp and cold drinks chilled.</p>
+          </article>
+          <article class="amenity-tile">
+            <div class="amenity-icon">🛒</div>
+            <h3>One-Click Cart</h3>
+            <p>Build multi-item orders effortlessly with transparent fee breakdowns.</p>
+          </article>
+          <article class="amenity-tile">
+            <div class="amenity-icon">🌓</div>
+            <h3>Light &amp; Dark Modes</h3>
+            <p>Switch seamlessly between warm daylight and evening dark aesthetics.</p>
+          </article>
+          <article class="amenity-tile">
+            <div class="amenity-icon">💬</div>
+            <h3>Direct Partner Hub</h3>
+            <p>Add, edit, or manage partner storefronts live through MongoDB.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Split Visual + Live Order Tracking (Figma Split Section) -->
+    <section class="section section-alt" id="tracking">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="editorial-kicker">Real-Time Concierge</span>
+            <h2>Live Order Tracking</h2>
+            <p>Enter an order ID (try <strong>#TG-4829</strong> or place an order in your cart) to track real-time progress saved in MongoDB.</p>
+          </div>
+          <a href="orders.html" class="btn-secondary">All Orders &amp; Order Form →</a>
+        </div>
+
+        <div class="split-showcase">
+          <div class="split-visual">
+            <img src="images/watermarked_img_5563143827673391890.jpg" alt="Live rider dispatch in Alexandria" />
+            <div class="split-visual-caption">
+              <strong>Live Rider Dispatch</strong>
+              <span>12 riders active near Smouha &amp; Stanley • Avg. ETA 25 min</span>
+            </div>
+          </div>
+
+          <div class="tracking-box">
+            <div class="tracking-controls">
+              <input type="text" id="trackOrderInput" value="#TG-4829" aria-label="Order ID" />
+              <button type="button" class="btn-primary" id="trackOrderBtn">Track Order</button>
+              <button type="button" class="btn-secondary" id="advanceStepBtn">Simulate Next Step</button>
+            </div>
+
+            <div class="tracking-steps" id="trackingSteps"></div>
+
+            <div class="tracking-summary" id="trackingSummary"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Popular Menu Items -->
+    <section class="section" id="menu">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="editorial-kicker">Signature Picks</span>
             <h2>Popular Dishes &amp; Store Essentials</h2>
             <p>Quick-add best sellers straight into your delivery cart.</p>
           </div>
@@ -137,38 +239,57 @@
       </div>
     </section>
 
-    <!-- Live Order Tracking -->
-    <section class="section" id="tracking">
+    <!-- Guest Testimonials (Figma 2-Column Reviews) -->
+    <section class="section section-alt">
       <div class="container">
         <div class="section-head">
           <div>
-            <h2>Live Order Tracking</h2>
-            <p>Enter an order ID (try <strong>#TG-4829</strong> or place an order in your cart) to track real-time progress saved in MongoDB.</p>
+            <span class="editorial-kicker">Guest Experiences</span>
+            <h2>Loved Across Alexandria</h2>
+            <p>What local foodies and families say about ordering with Nassayeh.</p>
           </div>
-          <a href="orders.html" class="btn-secondary">All Orders &amp; Order Form →</a>
         </div>
 
-        <div class="tracking-box">
-          <div class="tracking-controls">
-            <input type="text" id="trackOrderInput" value="#TG-4829" aria-label="Order ID" />
-            <button type="button" class="btn-primary" id="trackOrderBtn">Track Order</button>
-            <button type="button" class="btn-secondary" id="advanceStepBtn">Simulate Next Step</button>
-          </div>
+        <div class="testimonials-grid">
+          <article class="testimonial-card">
+            <div class="stars">★★★★★</div>
+            <p class="testimonial-quote">
+              “The cleanest delivery experience in Alexandria. Live tracking is accurate down to the minute and our sushi arrived chilled and intact.”
+            </p>
+            <div class="testimonial-author">
+              <div class="author-avatar">YM</div>
+              <div>
+                <strong>Youssef Mansour</strong>
+                <span>Stanley • Verified Order</span>
+              </div>
+            </div>
+          </article>
 
-          <div class="tracking-steps" id="trackingSteps"></div>
-
-          <div class="tracking-summary" id="trackingSummary"></div>
+          <article class="testimonial-card">
+            <div class="stars">★★★★★</div>
+            <p class="testimonial-quote">
+              “Switching between restaurants and supermarkets in one place saves so much time. Promo code TALAB10 worked instantly at checkout.”
+            </p>
+            <div class="testimonial-author">
+              <div class="author-avatar">NA</div>
+              <div>
+                <strong>Nourhan Adel</strong>
+                <span>Smouha • Verified Order</span>
+              </div>
+            </div>
+          </article>
         </div>
       </div>
     </section>
 
     <!-- How It Works -->
-    <section class="section section-alt" id="how-it-works">
+    <section class="section" id="how-it-works">
       <div class="container">
         <div class="section-head">
           <div>
+            <span class="editorial-kicker">Three Simple Steps</span>
             <h2>How نصاية Works</h2>
-            <p>From craving to doorstep in three simple steps.</p>
+            <p>From craving to doorstep in three effortless steps.</p>
           </div>
         </div>
 
@@ -193,7 +314,7 @@
     </section>
 
     <!-- Bottom CTA -->
-    <section class="section">
+    <section class="section section-alt">
       <div class="container">
         <div class="cta-banner">
           <div>
@@ -216,7 +337,7 @@
             <span class="brand-text">نصاية</span>
           </div>
           <p style="font-size:0.9rem; color:var(--text-secondary); max-width:300px;">
-            Fast food, grocery, and daily essentials delivery across Alexandria, powered by Node.js, Express, and MongoDB.
+            Curated food, grocery, and daily essentials delivery across Alexandria, powered by Node.js, Express, and MongoDB.
           </p>
         </div>
         <div class="footer-col">
